@@ -1,0 +1,22 @@
+<Project Sdk="WixToolset.Sdk/4.0.0">
+  <PropertyGroup>
+    <OutputType>Package</OutputType>
+    <TargetFramework>net472</TargetFramework>
+    <OutputName>DuplicateFinderSetup</OutputName>
+    <PackageVersion>1.0.0</PackageVersion>
+    
+    <!-- WiX Variables -->
+    <DefineConstants>
+      PublishDir=..\bin\Release\net8.0-windows\win-x64\publish\;
+      SourceDir=..
+    </DefineConstants>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="WixToolset.UI.wixext" Version="4.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Include="DuplicateFinder.wxs" />
+  </ItemGroup>
+</Project>

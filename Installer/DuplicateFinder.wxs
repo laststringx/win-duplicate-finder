@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
+  <Product Id="*" 
+           Name="Duplicate File Finder" 
+           Language="1033" 
+           Version="1.0.0.0" 
+           Manufacturer="Laststringx" 
+           UpgradeCode="12345678-1234-1234-1234-123456789012">
+    
+    <Package InstallerVersion="200" 
+             Compressed="yes" 
+             InstallScope="perMachine" 
+             Description="Duplicate File Finder - Created with love by Laststringx"
+             Comments="A Windows desktop application that finds duplicate files based on SHA256 hash comparison" />
+
+    <MajorUpgrade DowngradeErrorMessage="A newer version of [ProductName] is already installed." />
+    <MediaTemplate EmbedCab="yes" />
+
+    <Feature Id="ProductFeature" Title="Duplicate File Finder" Level="1">
+      <ComponentGroupRef Id="ProductComponents" />
+      <ComponentRef Id="ApplicationShortcut" />
+      <ComponentRef Id="DesktopShortcut" />
+    </Feature>
+
+    <!-- UI Configuration -->
+    <UI>
+      <UIRef Id="WixUI_InstallDir" />
+      <Property Id="WIXUI_INSTALLDIR" Value="INSTALLFOLDER" />
+      
+      <!-- License -->
+      <Publish Dialog="WelcomeDlg" Control="Next" Event="NewDialog" Value="InstallDirDlg" Order="2">1</Publish>
+      <Publish Dialog="InstallDirDlg" Control="Back" Event="NewDialog" Value="WelcomeDlg" Order="2">1</Publish>
+    </UI>
+
+    <!-- Installation Directory -->
+    <Directory Id="TARGETDIR" Name="SourceDir">
+      <Directory Id="ProgramFilesFolder">
+        <Directory Id="ManufacturerFolder" Name="Laststringx">
+          <Directory Id="INSTALLFOLDER" Name="Duplicate File Finder" />
+        </Directory>
+      </Directory>
+      
+      <!-- Start Menu -->
+      <Directory Id="ProgramMenuFolder">
+        <Directory Id="ApplicationProgramsFolder" Name="Duplicate File Finder" />
+      </Directory>
+      
+      <!-- Desktop -->
+      <Directory Id="DesktopFolder" Name="Desktop" />
+    </Directory>
+
+    <!-- Components -->
+    <DirectoryRef Id="INSTALLFOLDER">
+      <Component Id="ProductComponent" Guid="87654321-4321-4321-4321-210987654321">
+        <File Id="DuplicateFinderExe" 
+              Source="$(var.PublishDir)\DuplicateFinder.exe" 
+              KeyPath="yes" 
+              Checksum="yes">
+          <Shortcut Id="StartMenuShortcut" 
+                    Directory="ApplicationProgramsFolder" 
+                    Name="Duplicate File Finder" 
+                    Description="Find and manage duplicate files"
+                    WorkingDirectory="INSTALLFOLDER" 
+                    Icon="DuplicateFinderIcon" />
+        </File>
+        
+        <!-- Registry entries for uninstall information -->
+        <RegistryValue Root="HKCU" 
+                       Key="Software\Laststringx\DuplicateFinder" 
+                       Name="InstallPath" 
+                       Type="string" 
+                       Value="[INSTALLFOLDER]" 
+                       KeyPath="no" />
+      </Component>
+      
+      <!-- Additional files if any -->
+      <Component Id="ReadmeComponent" Guid="11111111-1111-1111-1111-111111111111">
+        <File Id="ReadmeFile" 
+              Source="$(var.SourceDir)\README.md" 
+              KeyPath="yes" />
+      </Component>
+    </DirectoryRef>
+
+    <!-- Start Menu Shortcut -->
+    <DirectoryRef Id="ApplicationProgramsFolder">
+      <Component Id="ApplicationShortcut" Guid="22222222-2222-2222-2222-222222222222">
+        <Shortcut Id="ApplicationStartMenuShortcut" 
+                  Name="Duplicate File Finder" 
+                  Description="Find and manage duplicate files - Created with love by Laststringx" 
+                  Target="[INSTALLFOLDER]DuplicateFinder.exe" 
+                  WorkingDirectory="INSTALLFOLDER" />
+        <RemoveFolder Id="ApplicationProgramsFolder" On="uninstall" />
+        <RegistryValue Root="HKCU" 
+                       Key="Software\Laststringx\DuplicateFinder" 
+                       Name="StartMenu" 
+                       Type="integer" 
+                       Value="1" 
+                       KeyPath="yes" />
+      </Component>
+    </DirectoryRef>
+
+    <!-- Desktop Shortcut -->
+    <DirectoryRef Id="DesktopFolder">
+      <Component Id="DesktopShortcut" Guid="33333333-3333-3333-3333-333333333333">
+        <Shortcut Id="ApplicationDesktopShortcut" 
+                  Name="Duplicate File Finder" 
+                  Description="Find and manage duplicate files - Created with love by Laststringx" 
+                  Target="[INSTALLFOLDER]DuplicateFinder.exe" 
+                  WorkingDirectory="INSTALLFOLDER" />
+        <RegistryValue Root="HKCU" 
+                       Key="Software\Laststringx\DuplicateFinder" 
+                       Name="Desktop" 
+                       Type="integer" 
+                       Value="1" 
+                       KeyPath="yes" />
+      </Component>
+    </DirectoryRef>
+
+    <!-- Component Group -->
+    <ComponentGroup Id="ProductComponents" Directory="INSTALLFOLDER">
+      <ComponentRef Id="ProductComponent" />
+      <ComponentRef Id="ReadmeComponent" />
+    </ComponentGroup>
+
+    <!-- Icon -->
+    <Icon Id="DuplicateFinderIcon" SourceFile="$(var.PublishDir)\DuplicateFinder.exe" />
+    <Property Id="ARPPRODUCTICON" Value="DuplicateFinderIcon" />
+    
+    <!-- Add/Remove Programs Properties -->
+    <Property Id="ARPHELPLINK" Value="https://github.com/laststringx" />
+    <Property Id="ARPURLINFOABOUT" Value="https://github.com/laststringx" />
+    <Property Id="ARPNOMODIFY" Value="1" />
+  </Product>
+</Wix>

@@ -1,0 +1,4 @@
+This is a sample text file with some content.
+It contains multiple lines of text.
+This will be used to test duplicate detection.
+The SHA256 hash of this file should be identical to any exact copies.
